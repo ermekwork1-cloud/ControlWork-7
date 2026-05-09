@@ -19,7 +19,6 @@ interface IngredientsState {
     amount: number,
 }
 
-
 const menu: menuProps[] = [
     {name: 'Hamburger', price: 180, image: hamburgerImage, id: crypto.randomUUID()},
     {name: 'Fries', price: 50, image: friesImage, id: crypto.randomUUID()},
@@ -28,26 +27,50 @@ const menu: menuProps[] = [
     {name: 'Cola', price: 80, image: colaImage, id: crypto.randomUUID()},
     {name: 'Pancake', price: 40, image: pancakeImage, id: crypto.randomUUID()},
 ]
-console.log(menu);
 
 const App = () => {
-    const [ingredients, setIngredients] = useState<IngredientsState[]>([
-        {name: 'Hamburger', amount: 0,},
-        {name: 'Fries', amount: 0,},
-        {name: 'Coffee', amount: 0,},
-        {name: 'Tea', amount: 0,},
-        {name: 'Cola', amount: 0,},
-        {name: 'Pancake', amount: 0,},
+    const [orders, setOrders] = useState<IngredientsState[]>([
+        {name: 'Hamburger', amount: 1},
+        {name: 'Fries', amount: 0},
+        {name: 'Coffee', amount: 0},
+        {name: 'Tea', amount: 0},
+        {name: 'Cola', amount: 0},
+        {name: 'Pancake', amount: 0},
     ]);
+
+    const hasOrders = orders.some(order => order.amount > 0);
+
+    const addOrders = (name: string) => {
+        setOrders(prevState =>
+            prevState.map(food => {
+
+                if (food.name === name) {
+                    return {
+                        ...food,
+                        count: food.amount + 1,
+                    };
+                }
+                return food;
+            })
+        );
+    };
 
     return (
         <div className={'Container'}>
             <div className={'Order'}>
-                <p>Write now nothing</p>
+                {hasOrders ? (
+                    <>
+
+                    </>
+                ) : <p>Order is Empty! <br/> Please add some items</p>
+                }
             </div>
             <div className={'MenuForOrder'}>
                 {menu.map(foodPosition => (
-                    <div className='FoodPosition' key={foodPosition.id}>
+                    <div
+                        className='FoodPosition'
+                        key={foodPosition.id}
+                        onClick={() => addOrders(foodPosition.name)}>
                         <img
                             src={foodPosition.image}
                             alt={foodPosition.name}
