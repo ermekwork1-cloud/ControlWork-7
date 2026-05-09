@@ -20,7 +20,7 @@ const Menu = ({addOrders}:Props) => {
                         alt={foodPosition.name}
                         className={'FoodImage'}
                     />
-                    <p>{foodPosition.name}: {foodPosition.price}KGZ</p>
+                    <p>{foodPosition.name}: {foodPosition.price} KGZ</p>
                 </div>
             ))}
         </div>
