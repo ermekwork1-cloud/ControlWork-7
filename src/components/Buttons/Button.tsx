@@ -8,7 +8,7 @@ interface Props {
 
 const Button = ({name, removeAllOrders, removeOrders}: Props) => {
     return (
-        <div>
+        <div className={'ContainerBtn'}>
             <button className={'RemoveOrdersButton'}
                     onClick={() => removeOrders(name)}>Удалить
             </button>

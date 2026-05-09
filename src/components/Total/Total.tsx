@@ -1,5 +1,6 @@
 import {menu} from "../../constants.ts"
 import type {OrderState} from "../../types";
+import './Total.css'
 
 interface Props {
     orders: OrderState[]
@@ -20,7 +21,7 @@ const Total = ({orders}: Props) => {
     }, 0);
     return (
         <>
-            <h3> Total price{<b>{totalPrice}</b>}</h3>
+            <h3> Total price{<b className='B'>{totalPrice}KGZ</b>}</h3>
         </>
     );
 };

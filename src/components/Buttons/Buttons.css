@@ -5,6 +5,7 @@
     border-radius: 4px;
     cursor: pointer;
     margin-left: 30px;
+    padding: 5px 10px;
 }
 
 .RemoveAllOrdersButton{
@@ -14,6 +15,7 @@
     border-radius: 4px;
     cursor: pointer;
     margin-left: 30px;
+    padding: 5px 10px;
 }
 
 .RemoveOrdersButton:hover {
@@ -22,4 +24,8 @@
 
 .RemoveAllOrdersButton:hover{
     background-color: #ff7875
+}
+
+.ContainerBtn {
+    margin-top: 10px;
 }

@@ -12,6 +12,7 @@ interface Props {
 const Order = ({orders, removeOrders, removeAllOrders}: Props) => {
     return (
         <>
+            <h2>Order Details:</h2>
             {orders.map((orderFood) => {
                 if (orderFood.amount <= 0) {
                     return;
@@ -24,7 +25,7 @@ const Order = ({orders, removeOrders, removeAllOrders}: Props) => {
                 const price = orderFood.amount * foodMenu.price;
                 return (
                     <div key={orderFood.name} className="OrderFood">
-                                    <span>{orderFood.name} x {orderFood.amount} <b
+                                    <span className={'Food'}>{orderFood.name} x {orderFood.amount} <b
                                         className={'Price'}>{price}KGZ</b></span>
                         <Button name={orderFood.name} removeOrders={removeOrders} removeAllOrders={removeAllOrders}/>
                     </div>

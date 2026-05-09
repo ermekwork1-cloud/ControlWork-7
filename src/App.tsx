@@ -1,9 +1,9 @@
 import './App.css'
 import {useState} from "react";
 import type {OrderState} from "./types";
-import {menu} from "./constants.ts";
 import Total from "./components/Total/Total.tsx";
 import Order from "./components/Order/Order.tsx";
+import Menu from "./components/Menu/Menu.tsx";
 
 const App = () => {
     const [orders, setOrders] = useState<OrderState[]>([
@@ -69,21 +69,7 @@ const App = () => {
                 ) : <p>Order is Empty! <br/> Please add some items</p>
                 }
             </div>
-            <div className={'MenuForOrder'}>
-                {menu.map(foodPosition => (
-                    <div
-                        className='FoodPosition'
-                        key={foodPosition.name}
-                        onClick={() => addOrders(foodPosition.name)}>
-                        <img
-                            src={foodPosition.image}
-                            alt={foodPosition.name}
-                            className={'FoodImage'}
-                        />
-                        <p>{foodPosition.name}: {foodPosition.price}KGZ</p>
-                    </div>
-                ))}
-            </div>
+            <Menu addOrders={addOrders}/>
         </div>
     )
 }
