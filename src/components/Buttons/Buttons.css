@@ -1,0 +1,25 @@
+.RemoveOrdersButton {
+    background-color: #ff4d4f;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: 30px;
+}
+
+.RemoveAllOrdersButton{
+    background-color: #ff4d4f;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: 30px;
+}
+
+.RemoveOrdersButton:hover {
+    background-color: #ff7875;
+}
+
+.RemoveAllOrdersButton:hover{
+    background-color: #ff7875
+}
