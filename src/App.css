@@ -1,0 +1,28 @@
+.Container {
+    width: 800px;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+.MenuForOrder {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+}
+
+.FoodPosition {
+    border: 1px solid #ccc;
+    padding: 5px;
+}
+
+.FoodImage {
+    width: 90px;
+    height: 80px;
+    border-radius: 50%;
+}
+
+.Order {
+    border: 1px solid #ccc;
+}
